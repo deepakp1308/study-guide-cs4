@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS4 Software — Cambridge IGCSE Computer Science Study Guide — Exam Simulator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f7fa; color: #1a1a1a; line-height: 1.6; }
+  .header { background: #1a3c5e; color: white; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 100; }
+  .header h1 { font-size: 22px; }
+  .timer { font-size: 28px; font-weight: 700; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .timer.warning { color: #ff9800; }
+  .timer.danger { color: #ff4444; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+  .exam-info {
+    background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center;
+  }
+  .exam-info .stat { display: inline-block; margin: 0 16px; }
+  .exam-info .stat-val { font-size: 24px; font-weight: 700; color: #2a5f8f; }
+  .exam-info .stat-label { font-size: 12px; color: #888; }
+  .q-card {
+    background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .q-card .q-header { display: flex; justify-content: space-between; margin-bottom: 12px; }
+  .q-card .q-num { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .q-card .q-marks { font-size: 12px; color: #2a5f8f; font-weight: 600; }
+  .q-card .q-text { font-size: 16px; margin-bottom: 12px; }
+  .q-card textarea {
+    width: 100%; min-height: 100px; padding: 12px; border: 2px solid #e0e0e0;
+    border-radius: 8px; font-family: inherit; font-size: 14px; resize: vertical;
+  }
+  .q-card textarea:focus { border-color: #2a5f8f; outline: none; }
+  .answer-reveal {
+    margin-top: 12px; padding: 12px 16px; background: #f0faf0;
+    border-left: 3px solid #2d8a4e; border-radius: 4px; font-size: 14px;
+    display: none; white-space: pre-wrap;
+  }
+  .answer-reveal.show { display: block; }
+  .controls { text-align: center; margin: 24px 0; }
+  .controls button {
+    padding: 12px 32px; border: none; border-radius: 8px; font-size: 16px;
+    font-weight: 600; cursor: pointer; margin: 0 8px;
+  }
+  .btn-start { background: #2a5f8f; color: white; }
+  .btn-start:hover { background: #1a3c5e; }
+  .btn-submit { background: #2d8a4e; color: white; }
+  .btn-submit:hover { background: #1d6a3e; }
+  .btn-show { background: #e0e0e0; color: #333; }
+  .btn-show:hover { background: #d0d0d0; }
+  .hidden { display: none; }
+  .results {
+    background: white; border-radius: 12px; padding: 32px; text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .results h2 { font-size: 28px; margin-bottom: 16px; }
+  .results .time-taken { font-size: 18px; color: #555; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>CS4 Software — Cambridge IGCSE Computer Science Study Guide — Exam Simulator</h1>
+  <div class="timer" id="timer">--:--</div>
+</div>
+<div class="container">
+  <div class="exam-info" id="examInfo">
+    <div class="stat"><div class="stat-val" id="totalQ">-</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-val" id="totalM">-</div><div class="stat-label">Total Marks</div></div>
+    <div class="stat"><div class="stat-val" id="timeLimit">-</div><div class="stat-label">Minutes</div></div>
+    <div style="margin-top:16px;">
+      <button class="btn-start" id="btnStart" onclick="startExam()">Start Exam</button>
+    </div>
+  </div>
+  <div id="questionsArea" class="hidden"></div>
+  <div id="submitArea" class="hidden controls">
+    <button class="btn-submit" onclick="submitExam()">Submit &amp; View Answers</button>
+  </div>
+  <div id="resultsArea" class="hidden"></div>
+</div>
+<script>
+const EXAM = {"title": "CS4 Software \u2014 Cambridge IGCSE Computer Science Study Guide", "timeMinutes": 45, "questions": [{"id": "Question CS4.01", "question": "Give two examples of application software.", "answer": "Word processor and web browser (also acceptable: spreadsheet, database, image manipulation software).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.02", "question": "State the purpose of system software.", "answer": "System software manages the running of the hardware and other software, and allows communication between these components. It helps the computer perform its functions and maintain efficiency.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.03", "question": "Describe the relationship between application software and the bootstrap.", "answer": "Application software runs on the operating system. The operating system runs on the firmware. The firmware is loaded by the bootstrap program, which runs when the computer first turns on. Without the bootstrap, the firmware would not start, the OS would not load, and application software could not run.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.04", "question": "Identify three tasks the file management of an Operating System can perform.", "answer": "The OS file management can: (1) create directories for storing files, (2) move and copy files between locations, (3) delete, rename, and sort files.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.05", "question": "Give two examples of software interrupts and two examples of hardware interrupts.", "answer": "Software interrupts: division by 0, and two processes attempting to access the same memory location. Hardware interrupts: data input from a keyboard (key pressed), and error from hardware such as a printer running out of paper.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.06", "question": "Describe the process that happens when an interrupt is sent to the processor.", "answer": "When an interrupt is generated, it is placed in a queue according to its priority. The processor finishes its current fetch-decode-execute cycle and checks the interrupt queue. If there is a higher-priority interrupt than the current task, the processor stores the current process, fetches the interrupt, checks its source, and calls the relevant interrupt service routine (ISR). When the ISR finishes, the stored process is returned to memory or another higher-priority interrupt is handled. If there is no higher-priority interrupt, the processor runs another FDE cycle.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.07", "question": "Describe what is meant by a high-level language.", "answer": "A high-level language is a programming language that uses human-language style words \u2014 English words that we recognise and use, such as if, while, print, and input. Programs written in high-level languages are portable, meaning they can run on different computers. High-level code must be translated into machine code before it can be executed.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.08", "question": "Three examples of program code are given. Identify whether each is a high-level language, assembly language, or machine code: (a) LDX 10 / INC / STO 10, (b) value1 = input(&quot;Enter value&quot;) / print(value1 + 1), (c) 01100011 / 11000011 / 10101010.", "answer": "(a) Assembly language \u2014 it uses mnemonics like LDX, INC, and STO with memory addresses. (b) High-level language \u2014 it uses English-like commands such as input and print. (c) Machine code \u2014 it is written entirely in binary (1s and 0s).", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.09", "question": "Harry needs to write a utility program that uses as little memory as possible. Give the most appropriate type of programming language Harry should use and justify your choice.", "answer": "Harry should use a low-level language (assembly language or machine code). Low-level languages can directly manipulate hardware and write to specific memory locations, making the program more efficient in terms of memory usage. The programmer has more control over how memory is allocated and used compared to a high-level language.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.10", "question": "Name three types of translator.", "answer": "The three types of translator are: assembler, interpreter, and compiler.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.11", "question": "Nasrat is writing a program in a high-level language that she wants to sell to make money. Identify when Nasrat could use an interpreter, and when she could use a compiler. Justify your decisions.", "answer": "Nasrat should use an interpreter while writing and developing the program. This allows her to identify errors line by line, correct them immediately, and continue from the same position without re-running the entire program. When the program is finished and ready to sell, Nasrat should use a compiler. The compiler creates an executable file that can be distributed to customers. The source code is not included, so customers cannot view or modify it. The executable runs without needing the translator software or the source code, and it does not need to be re-translated each time it is run.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.12", "question": "Describe two features of an IDE that help the user to test the program they have written.", "answer": "(1) Breakpoints \u2014 the user can set breakpoints where the code stops running at a specific line, allowing them to check the values of variables and the output at that point. (2) Stepping \u2014 the program runs one line at a time and the user must tell it to move to the next line, allowing careful line-by-line inspection of how the code behaves.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.13", "question": "Tick one box in each row to identify if the software is system software or application software: Word processor, Defragmentation, Operating System, Image manipulation, System clean-up, Database, Web browser, Spreadsheet.", "answer": "Application software: Word processor, Image manipulation, Database, Web browser, Spreadsheet. System software: Defragmentation, Operating System, System clean-up.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.14", "question": "State what is meant by an interrupt.", "answer": "An interrupt is a signal sent to the processor to tell it that something needs its attention. It can be either software-based or hardware-based, and each interrupt has a priority level.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.15", "question": "Describe the difference between system software and application software using an example of each.", "answer": "System software manages the hardware and maintains the computer system \u2014 for example, an operating system manages memory, files, and peripherals. Application software allows the user to perform a specific task \u2014 for example, a word processor allows the user to create written documents. System software runs in the background to support the computer, while application software provides direct services to the user.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.16", "question": "Describe memory management performed by an operating system.", "answer": "The operating system manages the movement of data to and from hardware, primarily RAM. It checks the processes being carried out and ensures each has enough memory allocated to perform its function. The OS also prevents two processes from accessing the same memory location at the same time, avoiding conflicts.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.17", "question": "Give two other functions of an operating system besides memory management.", "answer": "(1) Providing a user interface (GUI, CLI, or NLI) so the user can interact with the computer. (2) Managing peripherals and drivers \u2014 installing drivers and sending data to and from input/output devices.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.18", "question": "A printer sends an interrupt to the computer to say that it is out of paper. Describe the stages involved in the processor handling the interrupt.", "answer": "The printer out-of-paper interrupt is placed in the interrupt queue according to its priority. The processor finishes its current fetch-decode-execute cycle and checks the queue. If this interrupt has a higher priority than the current task, the processor stores the current process, fetches the interrupt, checks its source (the printer), and calls the relevant interrupt service routine to handle the out-of-paper condition (e.g. displaying a message to the user). When complete, the stored process is returned to memory and resumes execution.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.19", "question": "Fill in the missing gaps: The application software runs on the _____, this runs on the firmware, and it is loaded by the _____.", "answer": "The application software runs on the operating system, this runs on the firmware, and it is loaded by the bootstrap.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.20", "question": "Explain why a person will usually write a program using a high-level language and not a low-level language.", "answer": "High-level languages are easier for humans to understand, read, write, and amend because they use English-like words. They are also easier to debug because errors are more readable. Programs written in high-level languages are portable and can run on different computers. One high-level statement can represent many low-level instructions, making development faster and more efficient.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.21", "question": "Give one reason why a person might prefer to write a program using a low-level language.", "answer": "A low-level language can directly manipulate the hardware, such as writing to specific memory locations. This can make the program more efficient in terms of speed and memory usage, which is important for system-level or performance-critical programs.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.22", "question": "Qui needs to use a translator while writing the program. State what type of translator Qui should use and justify your choice.", "answer": "Qui should use an interpreter while writing the program. An interpreter translates and executes code one line at a time, reporting errors as soon as they are found. This allows Qui to identify errors, correct them immediately, and continue from the same position. Qui can also test parts of the program without completing it all, which is useful during development.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.23", "question": "Describe the other features of an IDE that Qui can use to write and test his program.", "answer": "(1) Auto-completion suggests command options as Qui types, speeding up coding. (2) Auto-correction fixes misspelled commands automatically. (3) Prettyprint (syntax highlighting) colour-codes keywords, commands, and identifiers so Qui can spot errors. (4) Block minimising collapses sections of code for easier reading. (5) Breakpoints stop the code at set lines so Qui can inspect variable values. (6) Variable watch window shows variable values during execution. (7) Stepping allows line-by-line execution for thorough testing.", "marks": 2, "hasImage": false, "imagePath": null}, {"id": "Question CS4.24", "question": "Explain the role of the operating system in a computer.", "answer": "The operating system is system software that acts as an intermediary between the user and the hardware. Its roles include: providing a user interface (GUI, CLI, or NLI) for interaction; managing files and directories; managing peripherals by installing and communicating with drivers; managing memory allocation for processes and preventing memory conflicts; managing multitasking by scheduling processes using interrupts; handling interrupts by checking priority and calling interrupt service routines; providing a platform for running application software; and managing user accounts with separate data, preferences, and password protection.\n\n---\n\n## Key Formulas and Concepts\n\n1. Software hierarchy: Bootstrap \u2192 Firmware \u2192 Operating System \u2192 Application Software\n2. Two main types of software: Sys", "marks": 2, "hasImage": false, "imagePath": null}], "totalMarks": 48};
+let timerInterval = null;
+let secondsLeft = 0;
+let startTime = null;
+
+document.getElementById('totalQ').textContent = EXAM.questions.length;
+document.getElementById('totalM').textContent = EXAM.totalMarks;
+document.getElementById('timeLimit').textContent = EXAM.timeMinutes;
+
+function startExam() {
+  document.getElementById('btnStart').classList.add('hidden');
+  document.getElementById('questionsArea').classList.remove('hidden');
+  document.getElementById('submitArea').classList.remove('hidden');
+  secondsLeft = EXAM.timeMinutes * 60;
+  startTime = Date.now();
+  renderQuestions();
+  timerInterval = setInterval(tick, 1000);
+  tick();
+}
+
+function tick() {
+  secondsLeft--;
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  const el = document.getElementById('timer');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'timer' + (secondsLeft < 300 ? (secondsLeft < 60 ? ' danger' : ' warning') : '');
+  if (secondsLeft <= 0) { clearInterval(timerInterval); submitExam(); }
+}
+
+function renderQuestions() {
+  const area = document.getElementById('questionsArea');
+  area.innerHTML = '';
+  EXAM.questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Question ${i+1} — ${q.id}</span>
+        <span class="q-marks">[${q.marks} marks]</span>
+      </div>
+      <div class="q-text">${q.question}</div>
+      <textarea id="ans_${i}" placeholder="Write your answer here..."></textarea>
+      <div class="answer-reveal" id="reveal_${i}"><b>Model Answer:</b><br>${q.answer}</div>
+    `;
+    area.appendChild(div);
+  });
+}
+
+function submitExam() {
+  clearInterval(timerInterval);
+  const elapsed = Math.round((Date.now() - startTime) / 1000);
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+
+  document.getElementById('submitArea').classList.add('hidden');
+  document.querySelectorAll('.answer-reveal').forEach(el => el.classList.add('show'));
+  document.querySelectorAll('textarea').forEach(el => el.disabled = true);
+  document.getElementById('timer').textContent = 'DONE';
+  document.getElementById('timer').className = 'timer';
+
+  const results = document.getElementById('resultsArea');
+  results.classList.remove('hidden');
+  results.innerHTML = `
+    <div class="results">
+      <h2>Exam Complete</h2>
+      <div class="time-taken">Time taken: ${m}m ${s}s</div>
+      <p style="margin-top:12px;color:#555;">Model answers shown below each question. Review your responses.</p>
+    </div>
+  `;
+
+  try {
+    const sessions = JSON.parse(localStorage.getItem('sf_exam_sessions') || '[]');
+    sessions.push({ date: new Date().toISOString(), questions: EXAM.questions.length, totalMarks: EXAM.totalMarks, timeSec: elapsed });
+    localStorage.setItem('sf_exam_sessions', JSON.stringify(sessions));
+  } catch(e) {}
+}
+</script>
+</body>
+</html>

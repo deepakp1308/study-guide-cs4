@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>StudyForge Study Guide</title>
+<meta charset="UTF-8">
+<style>
+  @page {
+    size: A4;
+    margin: 1.5cm 1.8cm;
+  }
+  body {
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.4;
+    color: #000000;
+  }
+  h1 {
+    font-size: 20pt;
+    color: #000000;
+    border-bottom: 2px solid #1a3c5e;
+    padding-bottom: 4px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 15pt;
+    color: #000000;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 3px;
+    margin-top: 16px;
+    margin-bottom: 6px;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #000000;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+  h4 {
+    font-size: 11pt;
+    color: #000000;
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+  p { margin: 4px 0; }
+  strong { color: #000000; }
+  ul, ol { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin-bottom: 2px; }
+  code {
+    background: #f0f4f8;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 9.5pt;
+  }
+  blockquote {
+    border-left: 3px solid #2a5f8f;
+    margin: 6px 0;
+    padding: 6px 14px;
+    background: #f8fafc;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 6px 0;
+    font-size: 10.5pt;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 4px 6px;
+    text-align: left;
+  }
+  th {
+    background: #2a5f8f;
+    color: white;
+  }
+  tr:nth-child(even) { background: #f8fafc; }
+  hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 10px 0;
+  }
+  .cover {
+    text-align: center;
+    padding-top: 60px;
+    page-break-after: always;
+  }
+  .cover h1 {
+    font-size: 32pt;
+    border: none;
+    color: #000000;
+    margin-bottom: 8px;
+  }
+  .cover .subtitle {
+    font-size: 16pt;
+    color: #333333;
+    margin-top: 6px;
+  }
+  .cover .meta {
+    font-size: 11pt;
+    color: #555555;
+    margin-top: 30px;
+  }
+  img {
+    max-width: 50%;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin: 4px 0;
+    display: block;
+  }
+  .figure {
+    text-align: center;
+    margin: 8px 0;
+    page-break-inside: avoid;
+  }
+  .figure img {
+    margin: 0 auto 4px auto;
+    max-width: 50%;
+  }
+  .figure-caption {
+    font-size: 9pt;
+    color: #333333;
+    font-style: italic;
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+<div style="position:sticky;top:0;background:#1a3c5e;color:white;padding:10px 20px;text-align:center;z-index:999;font-family:Arial,sans-serif;font-size:14px;">StudyForge &mdash; <a href="study_guide.pdf" download style="color:white;text-decoration:underline;font-weight:bold;">PDF</a> &middot; <a href="study_guide.mp4" download style="color:white;text-decoration:underline;">Video</a> &middot; <a href="quiz.html" style="color:white;text-decoration:underline;">Interactive Quiz</a> &middot; <a href="cheat_sheet.pdf" style="color:white;text-decoration:underline;">Cheat Sheet</a> &middot; <a href="exam_simulator.html" style="color:white;text-decoration:underline;">Exam Simulator</a></div>
+<div class="cover">
+  <h1>StudyForge</h1>
+  <div class="subtitle"></div>
+  <div class="subtitle">CS4 Software</div>
+  <div class="meta">Pages </div>
+  <div class="meta">Comprehensive Exam Preparation Guide</div>
+</div>
+<h1>CS4 Software — Cambridge IGCSE Computer Science Study Guide</h1>
+
+<h2>4.1 Types of Software</h2>
+
+<p>Software is a series of instructions that tell the computer what to do, created using programming languages. You use software every time you use a computer — whether it is a PC, laptop, tablet, or mobile phone.</p>
+
+<p>Software can be divided into two main categories: <strong>system software</strong> and <strong>application software</strong>.</p>
+
+<h3>System Software</h3>
+
+<p>System software manages the running of the hardware and other software, and allows communication between components. These are tasks that help the computer perform its functions and improve or maintain its efficiency.</p>
+
+<p>Two types of system software are:</p>
+<ul>
+  <li><strong>Operating system (OS)</strong> — manages hardware resources and provides a user interface</li>
+  <li><strong>Utility programs</strong> — maintain the computer system (e.g. system clean-up, defragmentation)</li>
+</ul>
+
+<p><strong>Utility program examples:</strong></p>
+<ul>
+  <li><strong>System clean-up</strong> — searches for and removes unused programs and data</li>
+  <li><strong>Defragmentation</strong> — rearranges files so they are located contiguously and free spaces are located together</li>
+</ul>
+
+<h3>Application Software</h3>
+
+<p>Application software allows the user to perform a task — it provides services for the user such as writing a letter, viewing a website, etc. Common types of application software include:</p>
+
+<ul>
+  <li><strong>Word processor</strong> — allows the user to create written documents</li>
+  <li><strong>Spreadsheet</strong> — allows the user to perform calculations on data</li>
+  <li><strong>Database</strong> — allows the user to store and search a set of data</li>
+  <li><strong>Web browser</strong> — allows the user to view and navigate websites</li>
+  <li><strong>Image manipulation</strong> — allows the user to edit and create images</li>
+</ul>
+
+<h3>The Software Hierarchy</h3>
+
+<p>Application software cannot run without an operating system. The operating system cannot run unless there are instructions given to it — these are provided by the <strong>firmware</strong>. The firmware cannot run unless it is told to run — this is done using the <strong>bootstrap</strong> program, which is loaded when the computer first turns on.</p>
+
+<p>The hierarchy is: Bootstrap → Firmware → Operating System → Application Software.</p>
+
+<hr>
+
+<h2>4.2 Operating System</h2>
+
+<p>An operating system (OS) is an example of system software. Examples include Windows, Linux, and macOS for PCs and laptops, and Android OS or iOS for mobile phones. The overall purpose of an operating system is to allow the user to interact with the hardware.</p>
+
+<p>The OS has many different roles:</p>
+
+<h3>Providing an Interface</h3>
+
+<p>The OS allows the user to enter data and outputs data to the user through the <strong>interface</strong>. There are different types of interface:</p>
+
+<ul>
+  <li><strong>Graphical User Interface (GUI)</strong> — has windows, icons, menus, and pointers (WIMP). It is intuitive and most useful for novices. Example: Windows.</li>
+  <li><strong>Command Line Interface (CLI)</strong> — requires the user to enter text as commands. Most useful for expert users because commands must be exact. Example: Linux.</li>
+  <li><strong>Natural Language Interface (NLI)</strong> — allows the user to enter text commands or speak commands. The OS analyses the input and performs the action.</li>
+</ul>
+
+<h3>Managing Files</h3>
+
+<p>The OS allows the creation of directories for file storage. It also allows the user to move, copy, delete, name, rename, and sort files.</p>
+
+<h3>Managing Peripherals and Drivers</h3>
+
+<p>Input and output devices are called <strong>peripherals</strong>. A <strong>driver</strong> is software that translates data from the computer to the peripheral and vice versa. The OS manages the installation of these drivers and the sending of data to and from peripherals.</p>
+
+<h3>Managing Memory</h3>
+
+<p>The OS manages the movement of data to and from hardware, primarily RAM. It checks that processes have enough memory allocated to perform their function and ensures that two processes do not access the same memory location.</p>
+
+<h3>Managing Multitasking</h3>
+
+<p>A single processor can only execute one instruction at a time, but it works so fast that it appears to be doing several tasks at once. The OS decides which processes should be executed next and how long they can spend being processed before switching to another process. This is achieved using <strong>interrupts</strong>.</p>
+
+<h3>Managing Interrupts</h3>
+
+<p>An <strong>interrupt</strong> is a signal sent to the processor to tell it that something needs its attention. The OS decides which interrupt to run and then performs the actions required.</p>
+
+<h3>Providing a Platform for Running Applications</h3>
+
+<p>The OS allows application software to run on the computer by fetching instructions from it and executing them. Software written in any language can run because the OS provides the platform.</p>
+
+<h3>Managing User Accounts</h3>
+
+<p>The OS allows a user to set up an account with preferences, username, and password (text and/or biometric). It keeps data separate for multiple accounts and restricts access using passwords.</p>
+
+<hr>
+
+<h2>4.3 Interrupts</h2>
+
+<p>An interrupt is a signal to the processor to tell it that something needs its attention. Interrupts can be <strong>software-based</strong> or <strong>hardware-based</strong>.</p>
+
+<h3>Software Interrupt Examples</h3>
+<ul>
+  <li>Division by 0</li>
+  <li>Two processes attempting to access the same memory location</li>
+  <li>Program request for input</li>
+  <li>Output required</li>
+  <li>Data required from memory</li>
+</ul>
+
+<h3>Hardware Interrupt Examples</h3>
+<ul>
+  <li>Data input (e.g. key pressed on keyboard, mouse click)</li>
+  <li>Error from hardware (e.g. printer out of paper)</li>
+  <li>Hardware failure</li>
+  <li>Hard drive signal that it has read data</li>
+  <li>New hardware device connected</li>
+</ul>
+
+<h3>Interrupt Priority and Handling</h3>
+
+<p>An interrupt has a <strong>priority level</strong>. A high-priority interrupt (e.g. hardware failure) needs immediate attention. A low-priority interrupt (e.g. data input) is less urgent. This is managed by the <strong>interrupt handler (IH)</strong>.</p>
+
+<p>When an interrupt is generated, it is put in a queue according to its priority. The sequence of activities is:</p>
+
+<ol>
+  <li>The processor finishes its current fetch-decode-execute (FDE) cycle and checks the interrupt queue.</li>
+  <li>It checks whether there is an interrupt with a higher priority than the current task.</li>
+  <li>If there is a higher-priority interrupt:</li>
+</ol>
+<ul>
+  <li>The current process is stored and the interrupt is fetched.</li>
+  <li>The source of the interrupt is checked.</li>
+  <li>The relevant <strong>interrupt service routine (ISR)</strong> is called — a sequence of instructions that handle the interrupt.</li>
+  <li>When finished, the stored process is returned to memory, or another higher-priority interrupt is fetched.</li>
+</ul>
+<ol>
+  <li>If there is no higher-priority interrupt, another FDE cycle is run.</li>
+</ol>
+
+<hr>
+
+<h2>4.4 Types of Programming Language</h2>
+
+<p>Programming languages can be categorised as <strong>high-level</strong> and <strong>low-level</strong>.</p>
+
+<h3>High-Level Languages</h3>
+
+<p>A high-level language uses human-language style words — English words that we recognise and use day to day. Examples include keywords like <code>if</code>, <code>while</code>, <code>output</code>, <code>print</code>, and <code>input</code>. Languages include Python, Java, and VB.NET.</p>
+
+<p><strong>Example (Python):</strong></p>
+<p><code>`</code></p>
+<p>print("This is a high-level language statement")</p>
+<p><code>`</code></p>
+
+<p><strong>Example (VB.NET):</strong></p>
+<p><code>`</code></p>
+<p>Dim x as integer</p>
+<p>x = Console.readline()</p>
+<p><code>`</code></p>
+
+<p><strong>Example (Java):</strong></p>
+<p><code>`</code></p>
+<p>num1 = 10;</p>
+<p>num2 = 5;</p>
+<p>num3 = num1 + num2;</p>
+<p><code>`</code></p>
+
+<p>A program written in a high-level language is considered <strong>portable</strong> — you can write a program on one computer and run it on a different computer.</p>
+
+<h3>Low-Level Languages</h3>
+
+<p>There are two main types of low-level language: <strong>machine code</strong> and <strong>assembly language</strong>.</p>
+
+<p><strong>Machine code:</strong></p>
+<ul>
+  <li>Written in binary (1s and 0s)</li>
+  <li>The computer executes machine code directly</li>
+  <li>Different computers may have different machine code depending on the manufacturer</li>
+  <li>Machine code is <strong>non-portable</strong> — it may not run on a different computer</li>
+  <li>Example: <code>01100110</code></li>
+</ul>
+
+<p><strong>Assembly language:</strong></p>
+<ul>
+  <li>An in-between stage that uses <strong>mnemonics</strong> to represent code (e.g. <code>LDD</code>, <code>ADD</code>, <code>STO</code>)</li>
+  <li>Each high-level language statement is converted into assembly language instructions, which are then converted into machine code</li>
+  <li>The program must state which memory locations are being used</li>
+  <li>One high-level statement may need several assembly language instructions</li>
+</ul>
+
+<p><strong>Example (Assembly):</strong></p>
+<p><code>`</code></p>
+<p>LDD count</p>
+<p>ADD 1</p>
+<p>STO count</p>
+<p><code>`</code></p>
+<p>This is equivalent to the high-level statement: <code>count = count + 1</code></p>
+
+<h3>Choosing a Language — Benefits and Drawbacks</h3>
+
+<table>
+  <tr>
+    <th>Feature</th>
+    <th>High-Level Language</th>
+    <th>Low-Level Language</th>
+  </tr>
+  <tr>
+    <td>Readability</td>
+    <td>Easier for humans to understand, read, write, amend</td>
+    <td>More difficult for users to understand, read, write, and amend</td>
+  </tr>
+  <tr>
+    <td>Debugging</td>
+    <td>Easier for users to debug code</td>
+    <td>Harder for users to debug code</td>
+  </tr>
+  <tr>
+    <td>Portability</td>
+    <td>Portable, machine independent</td>
+    <td>Not portable, machine dependent</td>
+  </tr>
+  <tr>
+    <td>Conversion</td>
+    <td>Must be converted to low-level before running</td>
+    <td>Machine code needs no converting; assembly must be assembled</td>
+  </tr>
+  <tr>
+    <td>Representation</td>
+    <td>One statement can represent many low-level instructions</td>
+    <td>Several instructions needed for each high-level statement</td>
+  </tr>
+  <tr>
+    <td>Hardware access</td>
+    <td>Cannot directly manipulate the hardware</td>
+    <td>Can directly manipulate hardware (e.g. writing to specific memory locations), making programs more efficient in speed and memory usage</td>
+  </tr>
+</table>
+
+<hr>
+
+<h2>4.5 Translators</h2>
+
+<p>High-level language programs and assembly language programs need to be converted to machine code to be executed. This is done using a <strong>translator</strong>.</p>
+
+<h3>Assembler</h3>
+
+<p>An <strong>assembler</strong> converts assembly language instructions into machine code for the processor the code is being run on.</p>
+
+<h3>Interpreter</h3>
+
+<p>An <strong>interpreter</strong> translates high-level language code one line at a time:</p>
+<ol>
+  <li>Reads one line of the high-level language code</li>
+  <li>Checks that it is syntactically correct</li>
+  <li>If there is a syntax error, it stops and reports the error to the user</li>
+  <li>If it is correct, it executes the statement and moves to the next line</li>
+</ol>
+
+<p><strong>When to use an interpreter:</strong></p>
+<ul>
+  <li>Useful when writing the program, because it stops at an error and allows you to correct it and continue from the same position</li>
+  <li>Allows testing part of a program without completing it all</li>
+  <li>Not as useful for whole-system testing or when the program is complete, because all code must be re-interpreted every time</li>
+</ul>
+
+<h3>Compiler</h3>
+
+<p>A <strong>compiler</strong> checks all the code by going through it line after line. If there are syntax errors, they are all reported and the program is not executed. If there are no errors, an <strong>executable file</strong> is created using intermediate or object code derived from the high-level language code.</p>
+
+<p><strong>When to use a compiler:</strong></p>
+<ul>
+  <li>Useful when the program is finished and ready for testing or distribution</li>
+  <li>The executable file can be run without re-translating the code each time</li>
+  <li>The source code is not included in the executable, so it cannot be viewed or amended</li>
+  <li>No other software is required to run the executable file</li>
+</ul>
+
+<h3>Comparison of Interpreters and Compilers</h3>
+
+<table>
+  <tr>
+    <th>Feature</th>
+    <th>Interpreter</th>
+    <th>Compiler</th>
+  </tr>
+  <tr>
+    <td>Translation method</td>
+    <td>Translates one line at a time into machine code, then executes it</td>
+    <td>Translates all lines into machine code before executing</td>
+  </tr>
+  <tr>
+    <td>Error reporting</td>
+    <td>Reports a syntax error as soon as it is found; stops the program</td>
+    <td>Reports all syntax errors at once; program is not run until all are corrected</td>
+  </tr>
+  <tr>
+    <td>Best used when</td>
+    <td>Writing a program (development phase)</td>
+    <td>Program is finished and ready for testing or distribution</td>
+  </tr>
+  <tr>
+    <td>Re-translation</td>
+    <td>Code must be re-translated each time the program is run</td>
+    <td>Code does not need re-translating; executable file is run</td>
+  </tr>
+  <tr>
+    <td>Executable file</td>
+    <td>Does not produce an executable file</td>
+    <td>Produces an executable file</td>
+  </tr>
+  <tr>
+    <td>Source code</td>
+    <td>Source code is required to run the program</td>
+    <td>Source code is not required; only the executable file</td>
+  </tr>
+  <tr>
+    <td>Software dependency</td>
+    <td>Interpreter software is required to run the program</td>
+    <td>No other software is required to run the executable file</td>
+  </tr>
+  <tr>
+    <td>Testing flexibility</td>
+    <td>Can test part of a program without completing it all</td>
+    <td>Must finish a section of code before testing it</td>
+  </tr>
+</table>
+
+<h3>Choosing the Right Translator — Worked Example</h3>
+
+<p><strong>Scenario:</strong> Saria is writing a computer game program.</p>
+
+<ul>
+  <li><strong>While writing the code:</strong> Use an <strong>interpreter</strong> — it allows her to see errors immediately, correct them, and continue from the same position.</li>
+  <li><strong>When selling the finished game:</strong> Use a <strong>compiler</strong> — it produces an executable file that can be distributed. Users cannot see or modify the source code. No re-translation is needed each time the game is played.</li>
+</ul>
+
+<hr>
+
+<h2>4.6 Integrated Development Environment (IDE)</h2>
+
+<p>When you write a computer program you will most likely use an <strong>Integrated Development Environment (IDE)</strong>. This is software that includes an <strong>editor</strong> for entering and amending code, plus many other features.</p>
+
+<h3>IDE Editor Features</h3>
+
+<ul>
+  <li><strong>Auto-completion</strong> — suggests options as you start typing a command for you to select the correct one</li>
+  <li><strong>Auto-correction</strong> — if you spell a command incorrectly, it changes it to what you meant to type</li>
+  <li><strong>Prettyprint (syntax highlighting)</strong> — changes the colour of words (e.g. commands and identifiers) to help you spot key terms and whether they are entered correctly</li>
+  <li><strong>Block minimising</strong> — allows you to collapse sections of code (e.g. procedures) so there is less code to read through</li>
+</ul>
+
+<h3>Translator Integration</h3>
+
+<p>The IDE includes the relevant translator (interpreter or compiler) that you can select to translate the code.</p>
+
+<h3>Run-Time Environment</h3>
+
+<p>The IDE provides a <strong>run-time environment</strong> where the outputs from executed code are displayed. It can be a command line or GUI depending on your language and code.</p>
+
+<h3>Debugging Features</h3>
+
+<p>An IDE provides debugging features (error diagnostics) to help find problems in code:</p>
+
+<ul>
+  <li><strong>Breakpoints</strong> — the user sets these points and the code stops running on that line, allowing you to check values and output up to that point</li>
+  <li><strong>Variable watch window</strong> — displays the values of variables while the code is running so they can be checked for correctness</li>
+  <li><strong>Stepping</strong> — the program runs one line at a time, and the user must tell the program to move to the next line, allowing line-by-line checking</li>
+</ul>
+
+<p>You can write and run programs without an IDE using a basic text file and a command line interface, but an IDE is much more user-friendly with many tools to help you write, amend, and correct your code.</p>
+
+<hr>
+
+<h2>Important Terms</h2>
+
+<table>
+  <tr>
+    <th>Term</th>
+    <th>Definition</th>
+  </tr>
+  <tr>
+    <td>Software</td>
+    <td>A series of instructions that tell the computer what to do, created using programming languages</td>
+  </tr>
+  <tr>
+    <td>System software</td>
+    <td>Software that manages the running of the hardware and other software, and allows communication between components</td>
+  </tr>
+  <tr>
+    <td>Application software</td>
+    <td>Software that allows the user to perform a task, providing services such as writing a letter or browsing the web</td>
+  </tr>
+  <tr>
+    <td>Operating system (OS)</td>
+    <td>System software that manages hardware resources, provides a user interface, and allows applications to run</td>
+  </tr>
+  <tr>
+    <td>Utility program</td>
+    <td>A type of system software that maintains the computer system (e.g. defragmentation, system clean-up)</td>
+  </tr>
+  <tr>
+    <td>Firmware</td>
+    <td>Software instructions provided to the operating system that allow it to run; stored on hardware</td>
+  </tr>
+  <tr>
+    <td>Bootstrap</td>
+    <td>A program loaded when the computer first turns on that starts the firmware and then the OS</td>
+  </tr>
+  <tr>
+    <td>Graphical User Interface (GUI)</td>
+    <td>An interface using windows, icons, menus, and pointers (WIMP); intuitive for novice users</td>
+  </tr>
+  <tr>
+    <td>Command Line Interface (CLI)</td>
+    <td>An interface requiring the user to enter text-based commands; used by expert users</td>
+  </tr>
+  <tr>
+    <td>Natural Language Interface (NLI)</td>
+    <td>An interface that allows the user to enter text or spoken commands that the OS analyses and acts upon</td>
+  </tr>
+  <tr>
+    <td>Peripheral</td>
+    <td>An input or output device connected to a computer</td>
+  </tr>
+  <tr>
+    <td>Driver</td>
+    <td>Software that translates data between the computer and a peripheral device</td>
+  </tr>
+  <tr>
+    <td>Interrupt</td>
+    <td>A signal sent to the processor to tell it that something needs its attention</td>
+  </tr>
+  <tr>
+    <td>Interrupt handler (IH)</td>
+    <td>The part of the OS that manages interrupt priority and queuing</td>
+  </tr>
+  <tr>
+    <td>Interrupt service routine (ISR)</td>
+    <td>A sequence of instructions that handle a specific interrupt</td>
+  </tr>
+  <tr>
+    <td>High-level language</td>
+    <td>A programming language that uses human-readable, English-like words (e.g. Python, Java, VB.NET)</td>
+  </tr>
+  <tr>
+    <td>Low-level language</td>
+    <td>A programming language close to machine code; includes assembly language and machine code</td>
+  </tr>
+  <tr>
+    <td>Machine code</td>
+    <td>Binary code (1s and 0s) that can be directly executed by the processor</td>
+  </tr>
+  <tr>
+    <td>Assembly language</td>
+    <td>A low-level language that uses mnemonics to represent instructions (e.g. LDD, ADD, STO)</td>
+  </tr>
+  <tr>
+    <td>Mnemonics</td>
+    <td>Short codes used in assembly language to represent instructions (e.g. LDD for load, STO for store)</td>
+  </tr>
+  <tr>
+    <td>Portable</td>
+    <td>A property of high-level language programs meaning they can run on different computers</td>
+  </tr>
+  <tr>
+    <td>Non-portable</td>
+    <td>A property of machine code meaning it may not run on a different computer</td>
+  </tr>
+  <tr>
+    <td>Translator</td>
+    <td>Software that converts programming language code into machine code</td>
+  </tr>
+  <tr>
+    <td>Assembler</td>
+    <td>A translator that converts assembly language into machine code</td>
+  </tr>
+  <tr>
+    <td>Interpreter</td>
+    <td>A translator that reads and executes high-level language code one line at a time</td>
+  </tr>
+  <tr>
+    <td>Compiler</td>
+    <td>A translator that converts all high-level language code into machine code at once, producing an executable file</td>
+  </tr>
+  <tr>
+    <td>Executable file</td>
+    <td>A file produced by a compiler containing object code that can be run without the source code or translator</td>
+  </tr>
+  <tr>
+    <td>Integrated Development Environment (IDE)</td>
+    <td>Software that provides an editor, translator, run-time environment, and debugging tools for writing programs</td>
+  </tr>
+  <tr>
+    <td>Auto-completion</td>
+    <td>An IDE feature that suggests command options as the user types</td>
+  </tr>
+  <tr>
+    <td>Auto-correction</td>
+    <td>An IDE feature that fixes incorrectly spelled commands</td>
+  </tr>
+  <tr>
+    <td>Prettyprint (syntax highlighting)</td>
+    <td>An IDE feature that colour-codes commands, identifiers, and keywords</td>
+  </tr>
+  <tr>
+    <td>Run-time environment</td>
+    <td>The part of an IDE where outputs from executed code are displayed</td>
+  </tr>
+  <tr>
+    <td>Breakpoint</td>
+    <td>A debugging feature where the code stops at a set line so the user can inspect values</td>
+  </tr>
+  <tr>
+    <td>Variable watch window</td>
+    <td>A debugging feature that displays variable values while code is running</td>
+  </tr>
+  <tr>
+    <td>Stepping</td>
+    <td>A debugging feature that runs code one line at a time for line-by-line inspection</td>
+  </tr>
+  <tr>
+    <td>Defragmentation</td>
+    <td>A utility program that rearranges files so they are stored contiguously on disk</td>
+  </tr>
+  <tr>
+    <td>System clean-up</td>
+    <td>A utility program that searches for and removes unused programs and data</td>
+  </tr>
+</table>
+
+<hr>
+
+<h2>Practice Questions</h2>
+
+<h3>Question CS4.01</h3>
+<p>Give two examples of application software.</p>
+
+<p><strong>Answer:</strong> Word processor and web browser (also acceptable: spreadsheet, database, image manipulation software).</p>
+
+<h3>Question CS4.02</h3>
+<p>State the purpose of system software.</p>
+
+<p><strong>Answer:</strong> System software manages the running of the hardware and other software, and allows communication between these components. It helps the computer perform its functions and maintain efficiency.</p>
+
+<h3>Question CS4.03</h3>
+<p>Describe the relationship between application software and the bootstrap.</p>
+
+<p><strong>Answer:</strong> Application software runs on the operating system. The operating system runs on the firmware. The firmware is loaded by the bootstrap program, which runs when the computer first turns on. Without the bootstrap, the firmware would not start, the OS would not load, and application software could not run.</p>
+
+<h3>Question CS4.04</h3>
+<p>Identify three tasks the file management of an Operating System can perform.</p>
+
+<p><strong>Answer:</strong> The OS file management can: (1) create directories for storing files, (2) move and copy files between locations, (3) delete, rename, and sort files.</p>
+
+<h3>Question CS4.05</h3>
+<p>Give two examples of software interrupts and two examples of hardware interrupts.</p>
+
+<p><strong>Answer:</strong> Software interrupts: division by 0, and two processes attempting to access the same memory location. Hardware interrupts: data input from a keyboard (key pressed), and error from hardware such as a printer running out of paper.</p>
+
+<h3>Question CS4.06</h3>
+<p>Describe the process that happens when an interrupt is sent to the processor.</p>
+
+<p><strong>Answer:</strong> When an interrupt is generated, it is placed in a queue according to its priority. The processor finishes its current fetch-decode-execute cycle and checks the interrupt queue. If there is a higher-priority interrupt than the current task, the processor stores the current process, fetches the interrupt, checks its source, and calls the relevant interrupt service routine (ISR). When the ISR finishes, the stored process is returned to memory or another higher-priority interrupt is handled. If there is no higher-priority interrupt, the processor runs another FDE cycle.</p>
+
+<h3>Question CS4.07</h3>
+<p>Describe what is meant by a high-level language.</p>
+
+<p><strong>Answer:</strong> A high-level language is a programming language that uses human-language style words — English words that we recognise and use, such as if, while, print, and input. Programs written in high-level languages are portable, meaning they can run on different computers. High-level code must be translated into machine code before it can be executed.</p>
+
+<h3>Question CS4.08</h3>
+<p>Three examples of program code are given. Identify whether each is a high-level language, assembly language, or machine code: (a) LDX 10 / INC / STO 10, (b) value1 = input("Enter value") / print(value1 + 1), (c) 01100011 / 11000011 / 10101010.</p>
+
+<p><strong>Answer:</strong> (a) Assembly language — it uses mnemonics like LDX, INC, and STO with memory addresses. (b) High-level language — it uses English-like commands such as input and print. (c) Machine code — it is written entirely in binary (1s and 0s).</p>
+
+<h3>Question CS4.09</h3>
+<p>Harry needs to write a utility program that uses as little memory as possible. Give the most appropriate type of programming language Harry should use and justify your choice.</p>
+
+<p><strong>Answer:</strong> Harry should use a low-level language (assembly language or machine code). Low-level languages can directly manipulate hardware and write to specific memory locations, making the program more efficient in terms of memory usage. The programmer has more control over how memory is allocated and used compared to a high-level language.</p>
+
+<h3>Question CS4.10</h3>
+<p>Name three types of translator.</p>
+
+<p><strong>Answer:</strong> The three types of translator are: assembler, interpreter, and compiler.</p>
+
+<h3>Question CS4.11</h3>
+<p>Nasrat is writing a program in a high-level language that she wants to sell to make money. Identify when Nasrat could use an interpreter, and when she could use a compiler. Justify your decisions.</p>
+
+<p><strong>Answer:</strong> Nasrat should use an interpreter while writing and developing the program. This allows her to identify errors line by line, correct them immediately, and continue from the same position without re-running the entire program. When the program is finished and ready to sell, Nasrat should use a compiler. The compiler creates an executable file that can be distributed to customers. The source code is not included, so customers cannot view or modify it. The executable runs without needing the translator software or the source code, and it does not need to be re-translated each time it is run.</p>
+
+<h3>Question CS4.12</h3>
+<p>Describe two features of an IDE that help the user to test the program they have written.</p>
+
+<p><strong>Answer:</strong> (1) Breakpoints — the user can set breakpoints where the code stops running at a specific line, allowing them to check the values of variables and the output at that point. (2) Stepping — the program runs one line at a time and the user must tell it to move to the next line, allowing careful line-by-line inspection of how the code behaves.</p>
+
+<h3>Question CS4.13</h3>
+<p>Tick one box in each row to identify if the software is system software or application software: Word processor, Defragmentation, Operating System, Image manipulation, System clean-up, Database, Web browser, Spreadsheet.</p>
+
+<p><strong>Answer:</strong> Application software: Word processor, Image manipulation, Database, Web browser, Spreadsheet. System software: Defragmentation, Operating System, System clean-up.</p>
+
+<h3>Question CS4.14</h3>
+<p>State what is meant by an interrupt.</p>
+
+<p><strong>Answer:</strong> An interrupt is a signal sent to the processor to tell it that something needs its attention. It can be either software-based or hardware-based, and each interrupt has a priority level.</p>
+
+<h3>Question CS4.15</h3>
+<p>Describe the difference between system software and application software using an example of each.</p>
+
+<p><strong>Answer:</strong> System software manages the hardware and maintains the computer system — for example, an operating system manages memory, files, and peripherals. Application software allows the user to perform a specific task — for example, a word processor allows the user to create written documents. System software runs in the background to support the computer, while application software provides direct services to the user.</p>
+
+<h3>Question CS4.16</h3>
+<p>Describe memory management performed by an operating system.</p>
+
+<p><strong>Answer:</strong> The operating system manages the movement of data to and from hardware, primarily RAM. It checks the processes being carried out and ensures each has enough memory allocated to perform its function. The OS also prevents two processes from accessing the same memory location at the same time, avoiding conflicts.</p>
+
+<h3>Question CS4.17</h3>
+<p>Give two other functions of an operating system besides memory management.</p>
+
+<p><strong>Answer:</strong> (1) Providing a user interface (GUI, CLI, or NLI) so the user can interact with the computer. (2) Managing peripherals and drivers — installing drivers and sending data to and from input/output devices.</p>
+
+<h3>Question CS4.18</h3>
+<p>A printer sends an interrupt to the computer to say that it is out of paper. Describe the stages involved in the processor handling the interrupt.</p>
+
+<p><strong>Answer:</strong> The printer out-of-paper interrupt is placed in the interrupt queue according to its priority. The processor finishes its current fetch-decode-execute cycle and checks the queue. If this interrupt has a higher priority than the current task, the processor stores the current process, fetches the interrupt, checks its source (the printer), and calls the relevant interrupt service routine to handle the out-of-paper condition (e.g. displaying a message to the user). When complete, the stored process is returned to memory and resumes execution.</p>
+
+<h3>Question CS4.19</h3>
+<p>Fill in the missing gaps: The application software runs on the _____, this runs on the firmware, and it is loaded by the _____.</p>
+
+<p><strong>Answer:</strong> The application software runs on the <strong>operating system</strong>, this runs on the firmware, and it is loaded by the <strong>bootstrap</strong>.</p>
+
+<h3>Question CS4.20</h3>
+<p>Explain why a person will usually write a program using a high-level language and not a low-level language.</p>
+
+<p><strong>Answer:</strong> High-level languages are easier for humans to understand, read, write, and amend because they use English-like words. They are also easier to debug because errors are more readable. Programs written in high-level languages are portable and can run on different computers. One high-level statement can represent many low-level instructions, making development faster and more efficient.</p>
+
+<h3>Question CS4.21</h3>
+<p>Give one reason why a person might prefer to write a program using a low-level language.</p>
+
+<p><strong>Answer:</strong> A low-level language can directly manipulate the hardware, such as writing to specific memory locations. This can make the program more efficient in terms of speed and memory usage, which is important for system-level or performance-critical programs.</p>
+
+<h3>Question CS4.22</h3>
+<p>Qui needs to use a translator while writing the program. State what type of translator Qui should use and justify your choice.</p>
+
+<p><strong>Answer:</strong> Qui should use an interpreter while writing the program. An interpreter translates and executes code one line at a time, reporting errors as soon as they are found. This allows Qui to identify errors, correct them immediately, and continue from the same position. Qui can also test parts of the program without completing it all, which is useful during development.</p>
+
+<h3>Question CS4.23</h3>
+<p>Describe the other features of an IDE that Qui can use to write and test his program.</p>
+
+<p><strong>Answer:</strong> (1) Auto-completion suggests command options as Qui types, speeding up coding. (2) Auto-correction fixes misspelled commands automatically. (3) Prettyprint (syntax highlighting) colour-codes keywords, commands, and identifiers so Qui can spot errors. (4) Block minimising collapses sections of code for easier reading. (5) Breakpoints stop the code at set lines so Qui can inspect variable values. (6) Variable watch window shows variable values during execution. (7) Stepping allows line-by-line execution for thorough testing.</p>
+
+<h3>Question CS4.24</h3>
+<p>Explain the role of the operating system in a computer.</p>
+
+<p><strong>Answer:</strong> The operating system is system software that acts as an intermediary between the user and the hardware. Its roles include: providing a user interface (GUI, CLI, or NLI) for interaction; managing files and directories; managing peripherals by installing and communicating with drivers; managing memory allocation for processes and preventing memory conflicts; managing multitasking by scheduling processes using interrupts; handling interrupts by checking priority and calling interrupt service routines; providing a platform for running application software; and managing user accounts with separate data, preferences, and password protection.</p>
+
+<hr>
+
+<h2>Key Formulas and Concepts</h2>
+
+<ol>
+  <li>Software hierarchy: Bootstrap → Firmware → Operating System → Application Software</li>
+  <li>Two main types of software: System software (OS, utilities) and Application software (word processor, spreadsheet, database, browser)</li>
+  <li>Three types of user interface: GUI (windows, icons, menus, pointers), CLI (text commands), NLI (natural language/voice commands)</li>
+  <li>OS functions: interface, file management, peripheral/driver management, memory management, multitasking, interrupt handling, platform for applications, user account management</li>
+  <li>Interrupt handling sequence: FDE cycle completes → check interrupt queue → compare priority → store current process → fetch interrupt → check source → call ISR → return stored process</li>
+  <li>Two categories of programming language: High-level (portable, human-readable) and Low-level (machine code and assembly language)</li>
+  <li>High-level language statement = multiple assembly language instructions = multiple machine code instructions</li>
+  <li>Three types of translator: Assembler (assembly → machine code), Interpreter (high-level → machine code, one line at a time), Compiler (high-level → machine code, all at once → executable file)</li>
+  <li>Interpreter: useful during development; Compiler: useful for distribution (produces executable file, protects source code)</li>
+  <li>IDE features: editor (auto-completion, auto-correction, prettyprint, block minimising), translator, run-time environment, debugging tools (breakpoints, variable watch window, stepping)</li>
+</ol>
+
+<hr>
+
+<h2>Exam Focus Priorities</h2>
+
+<ol>
+  <li>Be able to classify software as either system software or application software — know generic names (word processor, spreadsheet, database, web browser, defragmentation, system clean-up)</li>
+  <li>Know all functions of an operating system — interfaces (GUI, CLI, NLI), file management, memory management, peripheral/driver management, multitasking, interrupt handling, platform for applications, user account management</li>
+  <li>Understand the full interrupt handling process — priority levels, interrupt queue, interrupt handler, interrupt service routine, the step-by-step sequence</li>
+  <li>Distinguish between high-level and low-level languages — know the benefits, drawbacks, portability, and when to use each</li>
+  <li>Recognise examples of machine code (binary), assembly language (mnemonics like LDD, STO, ADD), and high-level language (Python, Java, VB.NET syntax)</li>
+  <li>Compare interpreters and compilers — know when each is appropriate (development vs distribution), key differences in how they work, and their advantages/disadvantages</li>
+  <li>Know what an assembler does and how it differs from interpreters and compilers</li>
+  <li>Understand IDE features in detail — auto-completion, auto-correction, prettyprint, breakpoints, variable watch window, stepping, run-time environment</li>
+  <li>Understand the software hierarchy: Bootstrap → Firmware → OS → Application software</li>
+  <li>Be prepared for scenario-based questions asking which translator or language type to use and why — always justify with specific advantages</li>
+</ol>
+
+</body>
+</html>
